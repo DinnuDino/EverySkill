@@ -1,0 +1,16 @@
+{
+    "security-guidance":  {
+                              "PostToolUse":  [
+                                                  {
+                                                      "hooks":  [
+                                                                    {
+                                                                        "command":  "python \"./hooks/security_reminder_hook.py\"",
+                                                                        "timeout":  60,
+                                                                        "type":  "command"
+                                                                    }
+                                                                ],
+                                                      "matcher":  "edit_file|write_file"
+                                                  }
+                                              ]
+                          }
+}

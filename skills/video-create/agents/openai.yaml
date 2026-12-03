@@ -1,0 +1,7 @@
+interface:
+  display_name: '/create-references'
+  short_description: 'Create a new Remotion video project'
+  icon_small: './assets/remotion-icon.svg'
+  icon_large: './assets/remotion-icon.svg'
+  brand_color: '#0B84F3'
+  default_prompt: '$create-references: Create a Remotion video and make a promo for my product'

@@ -1,0 +1,7 @@
+interface:
+  display_name: '/license-references'
+  short_description: 'Find Remotion licensing resources'
+  icon_small: './assets/remotion-icon.svg'
+  icon_large: './assets/remotion-icon.svg'
+  brand_color: '#0B84F3'
+  default_prompt: '$license-references: Where can I learn about the Remotion license?'
