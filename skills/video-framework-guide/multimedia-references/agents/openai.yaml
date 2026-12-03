@@ -1,0 +1,7 @@
+interface:
+  display_name: '/multimedia-references'
+  short_description: 'Inspect browser-based audio and video media'
+  icon_small: './assets/remotion-icon.svg'
+  icon_large: './assets/remotion-icon.svg'
+  brand_color: '#0B84F3'
+  default_prompt: '$multimedia-references: Make my video the same duration as the footage'

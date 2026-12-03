@@ -1,0 +1,12 @@
+# Keep text files LF on every platform so MANIFEST.sha256 verifies identically.
+* text=auto eol=lf
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary

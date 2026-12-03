@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "description": "Portable MCP server definitions. Credentials are environment placeholders only; no live keys are stored here.",
+  "servers": {
+    "sequential-thinking": {
+      "type": "local",
+      "command": ["npx", "-y", "@modelcontextprotocol/server-sequential-thinking"],
+      "env": {},
+      "optional": false
+    },
+    "memory": {
+      "type": "local",
+      "command": ["npx", "-y", "@modelcontextprotocol/server-memory"],
+      "env": {},
+      "optional": false
+    },
+    "cloudflare-docs": {
+      "type": "remote",
+      "url": "https://docs.mcp.cloudflare.com/mcp",
+      "optional": false
+    },
+    "semgrep": {
+      "type": "remote",
+      "url": "https://mcp.semgrep.ai/mcp",
+      "optional": false,
+      "notes": "Authenticate through the host MCP client. Used for continuous scanning on save and deep pre-launch audits."
+    },
+    "stealth-browser": {
+      "type": "local",
+      "command": ["obscura", "mcp"],
+      "env": {},
+      "optional": true,
+      "notes": "Install Obscura and put its binary on PATH. Provides stealth browsing, screenshots, and web extraction."
+    },
+    "reverse-engineering": {
+      "type": "local",
+      "command": ["npx", "-y", "rea-agents@latest", "mcp"],
+      "env": {},
+      "optional": true
+    },
+    "composio": {
+      "type": "remote",
+      "url": "https://connect.composio.dev/mcp",
+      "oauth": true,
+      "optional": true,
+      "notes": "Set COMPOSIO_API_KEY in the host environment or complete OAuth in the host client. Never commit the key."
+    }
+  }
+}

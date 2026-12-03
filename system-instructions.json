@@ -1,0 +1,70 @@
+{
+  "name": "EverySkill",
+  "version": "1.0.0",
+  "description": "Portable manifest for installing EverySkill instructions, skills, agents, commands, and MCP server definitions into any agent workspace.",
+  "instructions": {
+    "file": "system-instructions.md",
+    "format": "markdown",
+    "mode": "managed-block",
+    "beginMarker": "<!-- BEGIN EVERYSKILL INSTRUCTIONS -->",
+    "endMarker": "<!-- END EVERYSKILL INSTRUCTIONS -->",
+    "mergeRule": "Replace only the managed block. Preserve all user content outside the markers. Create the block if it is missing."
+  },
+  "layout": {
+    "skills": "skills",
+    "agents": "agents",
+    "commands": "commands",
+    "rules": "rules",
+    "cli": "cli",
+    "mcp": "mcp/servers.json"
+  },
+  "targets": {
+    "opencode": {
+      "instructions": "~/.config/opencode/AGENTS.md",
+      "skills": "~/.config/opencode/skills",
+      "agents": "~/.config/opencode/agents",
+      "commands": "~/.config/opencode/commands",
+      "rules": "~/.config/opencode/rules"
+    },
+    "claude-code": {
+      "instructions": "~/.claude/CLAUDE.md",
+      "skills": "~/.claude/skills",
+      "agents": "~/.claude/agents",
+      "commands": "~/.claude/commands"
+    },
+    "codex": {
+      "instructions": "~/.codex/AGENTS.md",
+      "skills": "~/.codex/skills"
+    },
+    "gemini": {
+      "instructions": "~/.gemini/GEMINI.md",
+      "skills": "~/.gemini/skills"
+    },
+    "cursor": {
+      "instructions": ".cursor/rules/everyskill.mdc",
+      "skills": ".cursor/skills"
+    },
+    "windsurf": {
+      "instructions": ".windsurf/rules/everyskill.md",
+      "skills": ".windsurf/skills"
+    },
+    "workspace": {
+      "instructions": "AGENTS.md",
+      "skills": "skills"
+    }
+  },
+  "installer": {
+    "agent": "agents/everyskill-installer.md",
+    "rules": [
+      "Never overwrite user content outside the managed markers.",
+      "Never write API keys, tokens, or credentials into the repository or the manifest.",
+      "Back up the target instruction file before the first modification.",
+      "Ask before copying files into an existing workspace."
+    ]
+  },
+  "security": {
+    "mcp": "mcp/servers.json",
+    "secrets": "environment-variables-only",
+    "note": "MCP credentials are read from the host environment. This repository contains placeholders, never live keys."
+  }
+}

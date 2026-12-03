@@ -1,0 +1,8 @@
+{
+  "name": "behavioral-profile-analysis",
+  "version": "1.1.6",
+  "description": "Interprets Culture Index survey results for individuals and teams",
+  "author": {
+    "name": "Dan Guido"
+  }
+}
