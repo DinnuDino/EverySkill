@@ -1,8 +1,0 @@
-node_modules/
-dist/
-public/
-*.local
-.env
-.env.local
-.*.swp
-.DS_Store
