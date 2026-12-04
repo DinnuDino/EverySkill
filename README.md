@@ -94,9 +94,9 @@ commands and hooks live inside those folders.
 From the target workspace, give your agent this prompt:
 
 ```text
-Read system-instructions.json and agents/everyskill-installer.md from the EverySkill repo.
-Install EverySkill into this workspace. Merge the managed instruction block, copy the
-catalog content I ask for, and register MCP servers without writing any credentials.
+Clone https://github.com/DinnuDino/EverySkill.git first.
+
+Then read system-instructions.json and agents/everyskill-installer.md from the EverySkill repo. Install EverySkill into this workspace. Merge the managed instruction block, copy the catalog content I ask for, and register MCP servers without writing any credentials.
 ```
 
 The installer:
