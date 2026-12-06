@@ -1,3 +1,12 @@
+<!-- GRAPHIFY-INDEX | Total Lines: 57
+- # Unslop Anything (L7)
+- ## Overview (L10-L12)
+- ## When to Use (L15-L24)
+- ## The Unslop Loop (L26-L32)
+- ## Examples (L34-L37)
+- ## Related (L39-L43)
+- ## Reference (L45-L57)
+-->
 ---
 name: unslop-anything
 description: Remove AI slop from anything — UI, prose, and generated output.

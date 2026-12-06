@@ -1,3 +1,18 @@
+<!-- GRAPHIFY-INDEX | Total Lines: 260
+- # EverySkill (L1)
+- Header & description (L3-L11)
+- ## What this is (L13-L23)
+- ## The whole loop is covered (L25-L46)
+- ## Why it is different (L48-L67)
+- ## What's inside (L69-L88)
+- ## Install (L90-L166)
+- ## System instructions (L167-L183)
+- ## MCP servers (L185-L201)
+- ## Security workflow (L203-L212)
+- ## Provenance (L214-L238)
+- ## Repository principles (L240-L246)
+- ## License and credits (L248-L260)
+-->
 # EverySkill
 
 **Most of what a vibecoder needs, installed once.**

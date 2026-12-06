@@ -1,3 +1,12 @@
+<!-- GRAPHIFY-INDEX | Total Lines: 60
+- # Rust Anything (L7)
+- ## Overview (L10-L12)
+- ## When to Use (L15-L25)
+- ## The Rust Craft Loop (L28-L34)
+- ## Examples (L36-L40)
+- ## Related (L42-L46)
+- ## Reference (L48-L60)
+-->
 ---
 name: rust-anything
 description: Build anything in Rust — prototypes, CLI tools, and one-off creations.
