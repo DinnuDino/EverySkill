@@ -44,6 +44,22 @@
       "oauth": true,
       "optional": true,
       "notes": "Set COMPOSIO_API_KEY in the host environment or complete OAuth in the host client. Never commit the key."
+    },
+    "perplexity": {
+      "type": "local",
+      "command": ["npx", "-y", "@perplexity-ai/mcp-server"],
+      "env": {},
+      "optional": true,
+      "notes": "Perplexity's Model Context Protocol implementation. No live credentials stored."
+    },
+    "magic-mcp": {
+      "type": "remote",
+      "url": "https://21st.dev/api/mcp",
+      "env": {
+        "API_KEY_21ST": ""
+      },
+      "optional": true,
+      "notes": "Magic UI MCP server. Set API_KEY_21ST in the host environment. Never commit the key."
     }
   }
 }
