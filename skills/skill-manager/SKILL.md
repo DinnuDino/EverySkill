@@ -1,15 +1,20 @@
 ---
 name: skill-manager
-description: Imports, converts, optimizes, validates, tests, and auto-fixes Claude skills and Claude Code plugins into native OpenCode skills, commands, agents, and MCP config (with optional Antigravity packaging). Use whenever the user provides a Claude skill, Claude Code plugin, GitHub repository, or asks to convert or optimize external agent skills.
+description: Imports, converts, optimizes, validates, tests, and auto-fixes Claude skills and Claude Code plugins into native skills, commands, agents, and MCP config for any agent workspace (OpenCode, Claude Code, Cursor, Windsurf, Codex, Gemini, Antigravity). Auto-detects the host environment and installs to the correct paths. Use whenever the user provides a Claude skill, Claude Code plugin, GitHub repository, or asks to convert or optimize external agent skills.
 ---
 
-# Claude Skill & Plugin Manager for OpenCode
+# Claude Skill & Plugin Manager
 
-This skill provides an automated, robust workflow to import, convert, validate, efficiency-test, and auto-fix Claude skills and Claude Code plugins for OpenCode.
+This skill provides an automated, robust workflow to import, convert, validate, efficiency-test, and auto-fix Claude skills and Claude Code plugins into native agent-workspace skills, commands, agents, and MCP config.
 
-> **OpenCode vs Antigravity:** OpenCode is the default target.
-> - **OpenCode:** skills go in `~/.config/opencode\skills\<name>\`, commands in `...\commands\`, agents in `...\agents\`, MCP servers in the host MCP configuration, and rules in `...\AGENTS.md` or `...\rules\reference\`.
-> - **Antigravity (legacy):** the `agy plugin` pipeline and `.gemini` paths below apply only when the user explicitly targets Antigravity. Do not use them for OpenCode.
+> **Multi-platform:** The skill manager auto-detects your host agent workspace and installs to the correct paths:
+> - **OpenCode:** `~/.config/opencode/skills/`, `~/.config/opencode/agents/`, `~/.config/opencode/commands/`, `~/.config/opencode/rules/`
+> - **Claude Code:** `~/.claude/skills/`, `~/.claude/agents/`, `~/.claude/commands/`, `~/.claude/rules/`
+> - **Cursor:** `~/.cursor/skills/`, `~/.cursor/agents/`, `~/.cursor/commands/`, `~/.cursor/rules/`
+> - **Windsurf:** `~/.windsurf/skills/`, `~/.windsurf/agents/`, `~/.windsurf/commands/`, `~/.windsurf/rules/`
+> - **Codex:** `~/.codex/skills/`, `~/.codex/agents/`, `~/.codex/commands/`, `~/.codex/rules/`
+> - **Gemini:** `~/.gemini/skills/`, `~/.gemini/agents/`, `~/.gemini/commands/`, `~/.gemini/rules/`
+> - **Antigravity:** `~/.gemini/config/skills/`, `~/.gemini/config/agents/`, `~/.gemini/config/commands/`, `~/.gemini/config/rules/`
 
 ## Automated Execution
 
@@ -40,8 +45,13 @@ When handling any external Claude skill or Claude Code plugin (GitHub repo URL o
 ### Phase 2: Auto-Conversion (Claude Code Plugins)
 If the source contains `.claude-plugin/plugin.json`, `.claude/`, `hooks/hooks.json`, or Claude-specific hooks/MCP configurations:
 
-**OpenCode target:** create one skill directory per plugin skill under `~/.config/opencode\skills\`, copy commands to `...\commands\`, agents to `...\agents\`, and merge MCP servers into the host MCP configuration. The steps below describe the legacy Antigravity packaging path.
-1. **Target Structure**: Convert into a native Antigravity plugin located in `~/.gemini\config\plugins\<plugin-name>\`.
+**Target platform:** The skill manager auto-detects your host agent and converts the plugin into native skill files for that platform:
+- **OpenCode:** `~/.config/opencode/skills/`, `~/.config/opencode/commands/`, `~/.config/opencode/agents/`, `~/.config/opencode/rules/`
+- **Claude Code:** `~/.claude/skills/`, `~/.claude/commands/`, `~/.claude/agents/`, `~/.claude/rules/`
+- **Cursor / Windsurf / Codex / Gemini:** equivalent host-native paths under each host's config directory
+- **Antigravity:** `~/.gemini/config/skills/`, `~/.gemini/config/commands/`, `~/.gemini/config/agents/`, `~/.gemini/config/rules/`
+
+1. **Target Structure**: Convert plugin commands into skill directories under the host's `skills/` directory, each with its own `SKILL.md`.
 2. **Plugin Manifest (`plugin.json`)**:
    - Ensure `plugin.json` resides at the plugin root.
    - Guarantee required fields: `"name"`, `"version": "1.0.0"`, and `"description"`.
@@ -53,15 +63,9 @@ If the source contains `.claude-plugin/plugin.json`, `.claude/`, `hooks/hooks.js
    - Place rules in `<plugin_dir>/rules/` (e.g. `rules/AGENTS.md` or `rules/<name>.md`).
    - Ensure all rules include valid YAML frontmatter with `trigger: always_on` (if unconditional) or `trigger: model_decision`.
 6. **Path & Tool Call Rewrites**:
-   - Rewrite `~/.claude/` to `~/.gemini/` and `.claude/` to `.gemini/` or `.agents/`.
-   - Rewrite `CLAUDE.md` to `GEMINI.md` and `CURSOR.md` to `AGENTS.md`.
-   - Map Claude tool invocations to Antigravity primitives:
-     - `Bash` -> `bash`
-     - `View` -> `read`
-     - `Edit` / `StrReplace` -> `edit`
-     - `Write` -> `write`
-     - `Grep` -> `grep`
-     - `Find` -> `find_by_name`
+   - Rewrite platform-specific paths and tool names according to the target host's conventions.
+   - Rewrite `CLAUDE.md` / `GEMINI.md` / `CURSOR.md` to the host's instruction file name.
+   - Map Claude tool invocations to host-native tool names.
 
 ### Phase 3: Strict Validation
 1. **For Plugins**:

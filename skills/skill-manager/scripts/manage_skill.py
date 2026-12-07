@@ -37,8 +37,218 @@ TOOL_REPLACEMENTS = [
     (r"\bClaude\b", "Antigravity"),
 ]
 
-DEFAULT_SKILLS_DIR = Path(os.path.expanduser("~")) / ".gemini" / "config" / "skills"
-DEFAULT_PLUGINS_DIR = Path(os.path.expanduser("~")) / ".gemini" / "config" / "plugins"
+# ---------------------------------------------------------------------------
+# Platform detection — the skill manager adapts to whatever host agent the
+# user is running (OpenCode, Claude Code, Cursor, Windsurf, Codex, Gemini,
+# Antigravity, etc.).  It never hardcodes Antigravity as the default.
+# ---------------------------------------------------------------------------
+
+WORKSPACE_CONFIGS: dict[str, dict] = {
+    "opencode": {
+        "skills_dir": "~/.config/opencode/skills",
+        "agents_dir": "~/.config/opencode/agents",
+        "commands_dir": "~/.config/opencode/commands",
+        "rules_dir": "~/.config/opencode/rules",
+        "mcp_config": "~/.config/opencode/mcp.json",
+        "markdown_file": "AGENTS.md",
+        "tool_replacements": {
+            r"\bView\b": "read_file",
+            r"\bEdit\b": "edit_file",
+            r"\bStrReplace\b": "edit_file",
+            r"\bWrite\b": "write_file",
+            r"\bBash\b": "run_command",
+            r"\bGrep\b": "grep_search",
+            r"\bFind\b": "find_by_name",
+            r"\bLS\b": "list_dir",
+            r"\bWebSearch\b": "search_web",
+            r"\bFetch\b": "read_url_content",
+        },
+        "config_rewrites": {
+            r"\bCLAUDE\.md\b": "AGENTS.md",
+            r"\bCURSOR\.md\b": "AGENTS.md",
+            r"\bGEMINI\.md\b": "AGENTS.md",
+            r"~/\.claude\b": "~/.config/opencode",
+            r"~/\.gemini\b": "~/.config/opencode",
+            r"~/\.cursor\b": "~/.config/opencode",
+            r"~/\.windsurf\b": "~/.config/opencode",
+            r"~/\.codex\b": "~/.config/opencode",
+            r"Claude Code": "OpenCode",
+            r"\bClaude\b": "OpenCode",
+        },
+    },
+    "claude-code": {
+        "skills_dir": "~/.claude/skills",
+        "agents_dir": "~/.claude/agents",
+        "commands_dir": "~/.claude/commands",
+        "rules_dir": "~/.claude/rules",
+        "mcp_config": "~/.claude/mcp.json",
+        "markdown_file": "CLAUDE.md",
+        "tool_replacements": {
+            r"\bView\b": "read_file",
+            r"\bEdit\b": "edit_file",
+            r"\bStrReplace\b": "edit_file",
+            r"\bWrite\b": "write_file",
+            r"\bBash\b": "run_command",
+            r"\bGrep\b": "grep_search",
+            r"\bFind\b": "find_by_name",
+            r"\bLS\b": "list_dir",
+            r"\bWebSearch\b": "search_web",
+            r"\bFetch\b": "read_url_content",
+        },
+        "config_rewrites": {
+            r"\bGEMINI\.md\b": "CLAUDE.md",
+            r"\bAGENTS\.md\b": "CLAUDE.md",
+            r"\bCURSOR\.md\b": "CLAUDE.md",
+            r"~/\.gemini\b": "~/.claude",
+            r"~/\.config/opencode\b": "~/.claude",
+            r"~/\.cursor\b": "~/.claude",
+            r"~/\.windsurf\b": "~/.claude",
+            r"~/\.codex\b": "~/.claude",
+            r"Claude Code": "Claude Code",
+            r"\bClaude\b": "Claude Code",
+        },
+    },
+    "cursor": {
+        "skills_dir": "~/.cursor/skills",
+        "agents_dir": "~/.cursor/agents",
+        "commands_dir": "~/.cursor/commands",
+        "rules_dir": "~/.cursor/rules",
+        "mcp_config": "~/.cursor/mcp.json",
+        "markdown_file": "AGENTS.md",
+        "tool_replacements": {},
+        "config_rewrites": {
+            r"\bCLAUDE\.md\b": "AGENTS.md",
+            r"\bGEMINI\.md\b": "AGENTS.md",
+            r"~/\.claude\b": "~/.cursor",
+            r"~/\.gemini\b": "~/.cursor",
+            r"~/\.config/opencode\b": "~/.cursor",
+            r"~/\.windsurf\b": "~/.cursor",
+            r"~/\.codex\b": "~/.cursor",
+        },
+    },
+    "windsurf": {
+        "skills_dir": "~/.windsurf/skills",
+        "agents_dir": "~/.windsurf/agents",
+        "commands_dir": "~/.windsurf/commands",
+        "rules_dir": "~/.windsurf/rules",
+        "mcp_config": "~/.windsurf/mcp.json",
+        "markdown_file": "AGENTS.md",
+        "tool_replacements": {},
+        "config_rewrites": {
+            r"\bCLAUDE\.md\b": "AGENTS.md",
+            r"\bGEMINI\.md\b": "AGENTS.md",
+            r"~/\.claude\b": "~/.windsurf",
+            r"~/\.gemini\b": "~/.windsurf",
+            r"~/\.config/opencode\b": "~/.windsurf",
+            r"~/\.cursor\b": "~/.windsurf",
+            r"~/\.codex\b": "~/.windsurf",
+        },
+    },
+    "codex": {
+        "skills_dir": "~/.codex/skills",
+        "agents_dir": "~/.codex/agents",
+        "commands_dir": "~/.codex/commands",
+        "rules_dir": "~/.codex/rules",
+        "mcp_config": "~/.codex/mcp.json",
+        "markdown_file": "AGENTS.md",
+        "tool_replacements": {},
+        "config_rewrites": {
+            r"\bCLAUDE\.md\b": "AGENTS.md",
+            r"\bGEMINI\.md\b": "AGENTS.md",
+            r"~/\.claude\b": "~/.codex",
+            r"~/\.gemini\b": "~/.codex",
+            r"~/\.config/opencode\b": "~/.codex",
+            r"~/\.cursor\b": "~/.codex",
+            r"~/\.windsurf\b": "~/.codex",
+        },
+    },
+    "gemini": {
+        "skills_dir": "~/.gemini/skills",
+        "agents_dir": "~/.gemini/agents",
+        "commands_dir": "~/.gemini/commands",
+        "rules_dir": "~/.gemini/rules",
+        "mcp_config": "~/.gemini/mcp.json",
+        "markdown_file": "GEMINI.md",
+        "tool_replacements": {},
+        "config_rewrites": {
+            r"\bCLAUDE\.md\b": "GEMINI.md",
+            r"\bAGENTS\.md\b": "GEMINI.md",
+            r"\bCURSOR\.md\b": "GEMINI.md",
+            r"~/\.claude\b": "~/.gemini",
+            r"~/\.config/opencode\b": "~/.gemini",
+            r"~/\.cursor\b": "~/.gemini",
+            r"~/\.windsurf\b": "~/.gemini",
+            r"~/\.codex\b": "~/.gemini",
+        },
+    },
+    "antigravity": {
+        "skills_dir": "~/.gemini/config/skills",
+        "agents_dir": "~/.gemini/config/agents",
+        "commands_dir": "~/.gemini/config/commands",
+        "rules_dir": "~/.gemini/config/rules",
+        "mcp_config": "~/.gemini/config/mcp.json",
+        "markdown_file": "GEMINI.md",
+        "tool_replacements": {
+            r"\bView\b": "read_file",
+            r"\bEdit\b": "edit_file",
+            r"\bStrReplace\b": "edit_file",
+            r"\bWrite\b": "write_file",
+            r"\bBash\b": "run_command",
+            r"\bGrep\b": "grep_search",
+            r"\bFind\b": "find_by_name",
+            r"\bLS\b": "list_dir",
+            r"\bWebSearch\b": "search_web",
+            r"\bFetch\b": "read_url_content",
+            r"\bCLAUDE\.md\b": "GEMINI.md",
+            r"\bCURSOR\.md\b": "GEMINI.md",
+            r"~/\.claude\b": "~/.gemini",
+            r"~/\.config/opencode\b": "~/.gemini",
+            r"~/\.cursor\b": "~/.gemini",
+            r"~/\.windsurf\b": "~/.gemini",
+            r"~/\.codex\b": "~/.gemini",
+            r"Claude Code": "Google Antigravity",
+            r"\bClaude\b": "Antigravity",
+        },
+        "config_rewrites": {},
+    },
+}
+
+DEFAULT_SKILLS_DIR: Path | None = None
+DEFAULT_PLUGINS_DIR: Path | None = None
+DETECTED_WORKSPACE: str | None = None
+PLATFORM_CONFIG: dict | None = None
+
+
+def detect_workspace() -> tuple[str, dict]:
+    """Detect which agent workspace is active on this machine.
+
+    Checks for the presence of each platform's config directory in order of
+    preference.  Returns (platform_name, config_dict).  Falls back to
+    ``opencode`` when nothing is detected.
+    """
+    candidates = [
+        ("opencode", "~/.config/opencode"),
+        ("claude-code", "~/.claude"),
+        ("cursor", "~/.cursor"),
+        ("windsurf", "~/.windsurf"),
+        ("codex", "~/.codex"),
+        ("gemini", "~/.gemini"),
+        ("antigravity", "~/.gemini/config"),
+    ]
+    for name, marker in candidates:
+        marker_path = Path(os.path.expanduser(marker))
+        if marker_path.exists():
+            return name, WORKSPACE_CONFIGS[name]
+    # Fallback: assume OpenCode
+    return "opencode", WORKSPACE_CONFIGS["opencode"]
+
+
+def init_platform() -> None:
+    """Call once at startup to set module-level platform state."""
+    global DEFAULT_SKILLS_DIR, DEFAULT_PLUGINS_DIR, DETECTED_WORKSPACE, PLATFORM_CONFIG
+    DETECTED_WORKSPACE, PLATFORM_CONFIG = detect_workspace()
+    DEFAULT_SKILLS_DIR = Path(os.path.expanduser(PLATFORM_CONFIG["skills_dir"]))
+    DEFAULT_PLUGINS_DIR = Path(os.path.expanduser(PLATFORM_CONFIG["agents_dir"]))
 
 
 def sanitize_name(name: str) -> str:
@@ -96,9 +306,15 @@ def is_claude_plugin(source_dir: Path) -> bool:
     return False
 
 
-def rewrite_text_content(content: str) -> str:
+def rewrite_text_content(content: str, platform_config: dict | None = None) -> str:
+    """Apply platform-specific tool name and path rewrites to content."""
     res = content
-    for pattern, rep in TOOL_REPLACEMENTS:
+    repl = platform_config.get("tool_replacements", {}) if platform_config else {}
+    for pattern, rep in repl.items():
+        res = re.sub(pattern, rep, res)
+    # Apply generic config path rewrites (always safe)
+    cfg_rewrites = platform_config.get("config_rewrites", {}) if platform_config else {}
+    for pattern, rep in cfg_rewrites.items():
         res = re.sub(pattern, rep, res)
     return res
 
@@ -247,7 +463,7 @@ def auto_fix_plugin(plugin_dir: Path, plugin_name: Optional[str] = None) -> List
             if fpath.suffix.lower() in (".json", ".md", ".py", ".sh", ".yaml", ".yml"):
                 try:
                     raw = fpath.read_text(encoding="utf-8")
-                    rewritten = rewrite_text_content(raw)
+                    rewritten = rewrite_text_content(raw, PLATFORM_CONFIG)
                     if rewritten != raw:
                         fpath.write_text(rewritten, encoding="utf-8")
                         fixes.append(f"Rewrote Claude-specific paths/tools in {fpath.name}")
@@ -299,7 +515,7 @@ def auto_fix_plugin(plugin_dir: Path, plugin_name: Optional[str] = None) -> List
                         break
                 meta["description"] = first_line or f"CLI Anything skill for {cmd_name}"
 
-            rewritten_body = rewrite_text_content(body)
+            rewritten_body = rewrite_text_content(body, PLATFORM_CONFIG)
             target_skill_file.write_text(serialize_frontmatter(meta, rewritten_body), encoding="utf-8")
             fixes.append(f"Converted command {cmd_file.name} to skill skills/{cmd_name}/SKILL.md")
 
@@ -338,7 +554,7 @@ def auto_fix_skill(skill_dir: Path, skill_name: str) -> List[str]:
         changed = True
         fixes.append("Added description to SKILL.md frontmatter")
 
-    rewritten_body = rewrite_text_content(body)
+    rewritten_body = rewrite_text_content(body, PLATFORM_CONFIG)
     trimmed_body = trim_prompt_bloat(rewritten_body)
     if trimmed_body != body:
         changed = True
@@ -466,6 +682,7 @@ def main():
     parser.add_argument("--json", action="store_true", help="Output summary in JSON format")
 
     args = parser.parse_args()
+    init_platform()
     report = process_import(args.source, dest=args.dest, name_override=args.name, dry_run=args.dry_run)
 
     if args.json:
