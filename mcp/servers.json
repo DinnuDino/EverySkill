@@ -48,9 +48,11 @@
     "perplexity": {
       "type": "local",
       "command": ["npx", "-y", "@perplexity-ai/mcp-server"],
-      "env": {},
+      "env": {
+        "PERPLEXITY_API_KEY": ""
+      },
       "optional": true,
-      "notes": "Perplexity's Model Context Protocol implementation. No live credentials stored."
+      "notes": "Perplexity's Model Context Protocol implementation. Set PERPLEXITY_API_KEY in the host environment. Never commit the key."
     },
     "magic-mcp": {
       "type": "remote",

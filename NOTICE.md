@@ -19,35 +19,20 @@ This notice records the major sources and is not a replacement for the upstream 
 | Remotion skill set | Code-based video production guidance | <https://github.com/remotion-dev/skills> | `skills/video-*/` |
 | UI/UX design intelligence | Design, accessibility, and interface guidance | <https://github.com/nextlevelbuilder/ui-ux-pro-max-skill> | `skills/ui-ux-design/` |
 | Agent Skills personas | Role-based review and testing agents | <https://github.com/addyosmani/agent-skills> | `agents/` |
-| Archify | AI agent framework with evaluation and research | <https://github.com/tt-a1i/archify> | `skills/archify/` |
+| Archify | Turns ideas or code into interactive diagrams | <https://github.com/tt-a1i/archify> | `skills/archify/` |
 | Perplexity MCP | Perplexity's Model Context Protocol implementation | <https://github.com/perplexityai/modelcontextprotocol> | `skills/perplexity-mcp/` |
 | Aceternity UI MCP | Aceternity UI components as MCP tools | <https://github.com/rudra016/aceternityui-mcp> | `skills/aceternity-ui-mcp/` |
 | GSAP Skills | GreenSock Animation Platform skills and plugins | <https://github.com/greensock/gsap-skills> | `skills/gsap-skills/` |
 | Magic UI MCP | Magic UI design system as MCP server | <https://github.com/magicuidesign/mcp> | `skills/magic-ui-mcp/` |
-| Magic MCP | Magic UI design system as MCP server | <https://github.com/21st-dev/magic-mcp> | `skills/magic-mcp/` |
-| Andrej Karpathy Skills | AI/LLM skills and demos by Andrej Karpathy | <https://github.com/forrestchang/andrej-karpathy-skills> | `skills/andrej-karpathy-skills/` |
-| Agent Reach | Agent reach and discovery tooling | <https://github.com/Panniantong/agent-reach> | `skills/agent-reach/` |
+| Magic MCP | 21st.dev's component server | <https://github.com/21st-dev/magic-mcp> | `skills/magic-mcp/` |
+| Andrej Karpathy Skills | Karpathy-inspired Claude Code guidelines by forrestchang | <https://github.com/forrestchang/andrej-karpathy-skills> | `skills/andrej-karpathy-skills/` |
+| Agent Reach | Reads and searches Twitter, Reddit, YouTube | <https://github.com/Panniantong/agent-reach> | `skills/agent-reach/` |
 | Harness2 | Evaluation framework | <https://github.com/google-research/harness2> | `skills/harness2/` |
-| Agent Desktop | Agent desktop environment | <https://github.com/vercel-labs/agent-desktop> | `skills/agent-desktop/` |
-| HyperFrames | Hero sections, 3D cards, spotlights, bento grids | <https://github.com/heygen-com/hyperframes> | `skills/hyperframes/` |
+| Agent Desktop | Operates desktop apps through OS accessibility tree | <https://github.com/vercel-labs/agent-desktop> | `skills/agent-desktop/` |
+| HyperFrames | HeyGen's AI video editor: write HTML, renders MP4 | <https://github.com/heygen-com/hyperframes> | `skills/hyperframes/` |
 | Motion Design Skill | Motion design skill | <https://github.com/LottieFiles/motion-design-skill> | `skills/motion-design-skill/` |
 | MCP for Blender | MCP server for Blender integration | <https://github.com/ahujasid/mcp-for-blender> | `skills/mcp-for-blender/` |
-| Artemis | Benchmarking framework | <https://github.com/google/artemis> | `skills/artemis/` |
-| Voicebox | Voice cloning and text-to-speech AI application | <https://github.com/jamiepine/voicebox> | `plugins/voicebox/` |
-| Archify | AI agent framework with evaluation and research | <https://github.com/tt-a1i/archify> | `skills/archify/` |
-| Perplexity MCP | Perplexity's Model Context Protocol implementation | <https://github.com/perplexityai/modelcontextprotocol> | `skills/perplexity-mcp/` |
-| Aceternity UI MCP | Aceternity UI components as MCP tools | <https://github.com/rudra016/aceternityui-mcp> | `skills/aceternity-ui-mcp/` |
-| GSAP Skills | GreenSock Animation Platform skills and plugins | <https://github.com/greensock/gsap-skills> | `skills/gsap-skills/` |
-| Magic UI MCP | Magic UI design system as MCP server | <https://github.com/magicuidesign/mcp> | `skills/magic-ui-mcp/` |
-| Magic MCP | Magic UI design system as MCP server | <https://github.com/21st-dev/magic-mcp> | `skills/magic-mcp/` |
-| Andrej Karpathy Skills | AI/LLM skills and demos by Andrej Karpathy | <https://github.com/forrestchang/andrej-karpathy-skills> | `skills/andrej-karpathy-skills/` |
-| Agent Reach | Agent reach and discovery tooling | <https://github.com/Panniantong/agent-reach> | `skills/agent-reach/` |
-| Harness2 | Evaluation framework | <https://github.com/google-research/harness2> | `skills/harness2/` |
-| Agent Desktop | Agent desktop environment | <https://github.com/vercel-labs/agent-desktop> | `skills/agent-desktop/` |
-| HyperFrames | Hero sections, 3D cards, spotlights, bento grids | <https://github.com/heygen-com/hyperframes> | `skills/hyperframes/` |
-| Motion Design Skill | Motion design skill | <https://github.com/LottieFiles/motion-design-skill> | `skills/motion-design-skill/` |
-| MCP for Blender | MCP server for Blender integration | <https://github.com/ahujasid/mcp-for-blender> | `skills/mcp-for-blender/` |
-| Artemis | Benchmarking framework | <https://github.com/google/artemis> | `skills/artemis/` |
+| Artemis | Automates Android apps from plain-English instructions | <https://github.com/google/artemis> | `skills/artemis/` |
 | Voicebox | Voice cloning and text-to-speech AI application | <https://github.com/jamiepine/voicebox> | `plugins/voicebox/` |
 
 ## Preserved upstream license files
