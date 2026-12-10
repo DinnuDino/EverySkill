@@ -271,5 +271,7 @@ and is used under its upstream license. Those licenses still apply to their cont
 some are stricter than MIT. Check `NOTICE.md` first, then any `LICENSE` or `NOTICE` file
 shipped inside the component directory before redistributing or modifying that component.
 
+**Project members:** DinnuDino (owner), Bhavitha1538 (contributor).
+
 If you maintain an upstream project and believe a component is misattributed or should be
 removed, open an issue and it will be handled.
