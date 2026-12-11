@@ -17,7 +17,7 @@
 
 **Most of what a vibecoder needs, installed once.**
 
-EverySkill is not one skill for one task. It is **708 skills**, **79 agents**, **7 MCP
+EverySkill is not one skill for one task. It is **708 skills**, **79 agents**, **9 MCP
 servers**, and 126 rule references covering the whole build loop — idea, plan, code, debug,
 test, secure, ship — plus the work around it: design, video, games, research, reverse
 engineering, and running agents themselves.
@@ -90,9 +90,9 @@ detail, not the pitch.
 | `skills/` | 708 skills across 106 top-level groups |
 | `skills/USE-INDEX.md` | Catalog index with per-group counts |
 | `agents/` | 79 role-based agent definitions, including `everyskill-installer` |
-| `commands/` | `personal-tutoring`, `ai-slop-removal` |
+| `commands/` | Repo-defined slash commands: `ai-slop-removal` (`/unslop`) and `personal-tutoring` (`/teachme`) |
 | `rules/reference/` | 126 deep reference rules |
-| `mcp/servers.json` | 7 portable MCP server definitions, no credentials |
+| `mcp/servers.json` | 9 portable MCP server definitions, no credentials |
 | `cli/` | Helper scripts for skill management, de-slopping, and tutoring |
 | `agents/_manifest.csv` | Source manifest for the agent set |
 
@@ -210,10 +210,27 @@ rest of your agent instructions.
 | `stealth-browser` | local | Optional; stealth browsing and extraction via Obscura on PATH |
 | `reverse-engineering` | local | Optional; REA analysis tools via `npx rea-agents` |
 | `composio` | remote | Optional; set `COMPOSIO_API_KEY` or complete OAuth |
+| `perplexity` | local | Optional; set `PERPLEXITY_API_KEY` in the host environment |
+| `magic-mcp` | remote | Optional; set `API_KEY_21ST` in the host environment |
 
 No API keys, tokens, or cookies are stored in this repository. Use environment variables or
 the host client's OAuth flow. If a key was ever pasted into a chat or a tracked file, rotate
 it before installing.
+
+## Slash commands
+
+The `/` command palette has three sources. EverySkill ships the first as files; the other two
+come from the host agent and from the MCP servers you connect.
+
+| Source | Commands | Where it comes from |
+|---|---|---|
+| EverySkill | `/unslop ui\|text`, `/teachme <topic>` | `commands/ai-slop-removal.md`, `commands/personal-tutoring.md` |
+| Host agent | `/init`, `/review`, `/goal`, `/automation` (OpenCode) | Built into the host; not stored in this repository |
+| MCP servers | `/cloudflare-docs:workers-prompt-full`, `/rea:investigate_feature`, `/rea:trace_crash`, and every other prompt a server exposes | `mcp/servers.json` (`cloudflare-docs`, `reverse-engineering`) |
+
+An MCP command is the server name plus the prompt name, and it appears only while that server
+is connected. Host built-ins differ between agents and are not redefined here: a file in
+`commands/` would shadow the host's own implementation instead of extending it.
 
 ## Security workflow
 

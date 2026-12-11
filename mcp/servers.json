@@ -17,7 +17,8 @@
     "cloudflare-docs": {
       "type": "remote",
       "url": "https://docs.mcp.cloudflare.com/mcp",
-      "optional": false
+      "optional": false,
+      "notes": "Also exposes /cloudflare-docs:* prompt commands in the host palette."
     },
     "semgrep": {
       "type": "remote",
@@ -36,7 +37,8 @@
       "type": "local",
       "command": ["npx", "-y", "rea-agents@latest", "mcp"],
       "env": {},
-      "optional": true
+      "optional": true,
+      "notes": "Also exposes /rea:* prompt commands in the host palette."
     },
     "composio": {
       "type": "remote",
