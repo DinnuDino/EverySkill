@@ -28,9 +28,10 @@ If the target is ambiguous, ask once and stop. Never guess a home directory.
    `<!-- BEGIN EVERYSKILL INSTRUCTIONS -->` and `<!-- END EVERYSKILL INSTRUCTIONS -->`
    with the body of `system-instructions.md`. Preserve every line outside the markers.
    Create the file and the block when missing.
-4. **Copy catalog content.** When requested, copy `skills/`, `agents/`, `commands/`,
-   and `rules/` into the destinations from the manifest. Skip files that already exist
-   unless the user explicitly asks to update them.
+4. **Copy catalog content.** When requested, copy `skills/`, `agents/`, the command source
+   (`commandSource` from the target when present, otherwise `commands/`), and `rules/` into
+   the destinations from the manifest. Skip files that already exist unless the user
+   explicitly asks to update them.
 5. **Register MCP servers.** Translate `mcp/servers.json` into the host's MCP config
    format. Keep credentials as environment placeholders. Ask the user to set secrets in
    their shell or secret manager; never write a live key into the repository or a tracked

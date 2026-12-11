@@ -91,6 +91,7 @@ detail, not the pitch.
 | `skills/USE-INDEX.md` | Catalog index with per-group counts |
 | `agents/` | 79 role-based agent definitions, including `everyskill-installer` |
 | `commands/` | Repo-defined slash commands: `ai-slop-removal` (`/unslop`) and `personal-tutoring` (`/teachme`) |
+| `prompts/` | Portable copies of both commands for Codex, Gemini, and harnesses without a skill or command loader |
 | `rules/reference/` | 126 deep reference rules |
 | `mcp/servers.json` | 9 portable MCP server definitions, no credentials |
 | `cli/` | Helper scripts for skill management, de-slopping, and tutoring |
@@ -231,6 +232,21 @@ come from the host agent and from the MCP servers you connect.
 An MCP command is the server name plus the prompt name, and it appears only while that server
 is connected. Host built-ins differ between agents and are not redefined here: a file in
 `commands/` would shadow the host's own implementation instead of extending it.
+
+### Portable copies
+
+`commands/` is the OpenCode and Claude Code format. `prompts/` carries the same two commands
+for other harnesses:
+
+| Harness | Copy | Invoke |
+|---|---|---|
+| Codex CLI | `prompts/codex/*.md` → `~/.codex/prompts/` | `/unslop`, `/teachme` |
+| Gemini CLI | `prompts/gemini/*.toml` → `.gemini/commands/` | `/unslop`, `/teachme` |
+| Any other harness | `prompts/universal/*.md` → chat or system prompt | paste and send |
+
+The portable files have no frontmatter and use the host's own argument placeholder. If a
+harness cannot load skills by name, the prompt tells the agent to read the skill file
+directly. `prompts/README.md` lists what cannot be packaged as a file and why.
 
 ## Security workflow
 

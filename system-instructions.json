@@ -14,6 +14,7 @@
     "skills": "skills",
     "agents": "agents",
     "commands": "commands",
+    "prompts": "prompts",
     "rules": "rules",
     "cli": "cli",
     "mcp": "mcp/servers.json"
@@ -34,11 +35,15 @@
     },
     "codex": {
       "instructions": "~/.codex/AGENTS.md",
-      "skills": "~/.codex/skills"
+      "skills": "~/.codex/skills",
+      "commands": "~/.codex/prompts",
+      "commandSource": "prompts/codex"
     },
     "gemini": {
       "instructions": "~/.gemini/GEMINI.md",
-      "skills": "~/.gemini/skills"
+      "skills": "~/.gemini/skills",
+      "commands": ".gemini/commands",
+      "commandSource": "prompts/gemini"
     },
     "cursor": {
       "instructions": ".cursor/rules/everyskill.mdc",
